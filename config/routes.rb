@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
+  get "pages/contact"
+  get "pages/about"
+  get "products/index"
+  get "products/show"
   # Set the root path to display products
   root "products#index"
 
