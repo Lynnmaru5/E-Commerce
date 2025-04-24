@@ -61,3 +61,6 @@ end
 
 gem "activeadmin", "~> 3.3"
 gem "devise"
+
+gem 'sassc-rails'
+
