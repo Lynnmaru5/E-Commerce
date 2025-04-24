@@ -64,3 +64,5 @@ gem "devise"
 
 gem 'sassc-rails'
 
+gem 'faker'
+

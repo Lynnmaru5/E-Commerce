@@ -1,10 +1,24 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
-AdminUser.create!(email: 'admin@example.com', password: 'password', password_confirmation: 'password') if Rails.env.development?
+require 'faker'
+
+# Create an admin user for development
+AdminUser.find_or_create_by!(email: 'admin@example.com') do |admin|
+  admin.password = 'password'
+  admin.password_confirmation = 'password'
+end if Rails.env.development?
+
+# Seed categories
+categories = %w[Laptops Phones Tablets Accessories].map do |name|
+  Category.find_or_create_by!(name: name)
+end
+
+# Seed products and associate them with categories
+10.times do
+  product = Product.find_or_create_by!(name: Faker::Commerce.product_name) do |p|
+    p.description = Faker::Lorem.paragraph
+    p.price = Faker::Commerce.price(range: 10..1000)
+    p.stock = rand(1..50)
+  end
+
+  # Associate the product with random categories
+  product.categories << categories.sample(rand(1..categories.size))
+end
