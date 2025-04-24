@@ -1,0 +1,10 @@
+<!-- filepath: c:\fullstack\Rails\E-Commerce\app\views\cart\index.html.erb -->
+<h1>Your Shopping Cart</h1>
+<ul>
+  <% @products.each do |product| %>
+    <li>
+      <%= product.name %> - $<%= product.price %> (Quantity: <%= session[:cart][product.id.to_s] %>)
+    </li>
+  <% end %>
+</ul>
+<%= link_to "Continue Shopping", products_path %>

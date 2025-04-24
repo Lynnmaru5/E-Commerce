@@ -17,7 +17,9 @@ Rails.application.routes.draw do
   resources :categories, only: [:index, :show] # Added :show action for categories
 
   # Routes for the shopping cart
-  resources :cart, only: [:index]
+  resources :cart, only: [:index] do
+    post :add, on: :collection
+  end
 
   # Routes for orders (checkout process)
   resources :orders, only: [:new, :create]
