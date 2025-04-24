@@ -1,8 +1,11 @@
 Rails.application.routes.draw do
-  get "pages/contact"
-  get "pages/about"
-  get "products/index"
-  get "products/show"
+  devise_for :admin_users, ActiveAdmin::Devise.config
+  ActiveAdmin.routes(self)
+  devise_for :users
+  # Routes for static pages
+  get "/contact", to: "pages#contact"
+  get "/about", to: "pages#about"
+
   # Set the root path to display products
   root "products#index"
 
