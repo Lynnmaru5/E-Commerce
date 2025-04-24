@@ -1,11 +1,23 @@
-<!-- filepath: c:\fullstack\Rails\E-Commerce\app\views\products\index.html.erb -->
 <h1>Products</h1>
+
+<!-- Search Form -->
+<%= form_with url: products_path, method: :get, local: true do %>
+  <%= label_tag :keyword, "Search Products" %>
+  <%= text_field_tag :keyword, params[:keyword] %>
+  <%= label_tag :category_id, "Category" %>
+  <%= select_tag :category_id, options_from_collection_for_select(Category.all, :id, :name, params[:category_id]), include_blank: true %>
+  <%= submit_tag "Search" %>
+<% end %>
+
+<!-- Filter Links -->
 <p>
   <%= link_to "All Products", products_path %> |
   <%= link_to "On Sale", products_path(filter: "on_sale") %> |
   <%= link_to "New Arrivals", products_path(filter: "new") %> |
   <%= link_to "Recently Updated", products_path(filter: "recently_updated") %>
 </p>
+
+<!-- Product List -->
 <ul>
   <% @products.each do |product| %>
     <li>
@@ -14,3 +26,6 @@
     </li>
   <% end %>
 </ul>
+
+<!-- Pagination Links -->
+<%= paginate @products %>

@@ -66,3 +66,5 @@ gem 'sassc-rails'
 
 gem 'faker'
 
+gem 'kaminari'
+
