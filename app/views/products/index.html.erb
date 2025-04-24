@@ -3,6 +3,7 @@
   <% @products.each do |product| %>
     <li>
       <%= link_to product.name, product_path(product) %> - $<%= product.price %>
+      <p>Categories: <%= product.categories.map(&:name).join(", ") %></p>
     </li>
   <% end %>
 </ul>
