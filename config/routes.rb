@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
   devise_for :users
+
   # Routes for static pages
   get "/contact", to: "pages#contact"
   get "/about", to: "pages#about"
@@ -13,7 +14,7 @@ Rails.application.routes.draw do
   resources :products, only: [:index, :show]
 
   # Routes for categories
-  resources :categories, only: [:index]
+  resources :categories, only: [:index, :show] # Added :show action for categories
 
   # Routes for the shopping cart
   resources :cart, only: [:index]
