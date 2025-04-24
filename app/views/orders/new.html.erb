@@ -1,0 +1,15 @@
+<!-- filepath: c:\fullstack\Rails\E-Commerce\app\views\orders\new.html.erb -->
+<h1>Checkout</h1>
+<ul>
+  <% session[:cart].each do |product_id, quantity| %>
+    <% product = Product.find(product_id) %>
+    <li>
+      <%= product.name %> - $<%= product.price %> (Quantity: <%= quantity %>)
+    </li>
+  <% end %>
+</ul>
+<p>Total: $<%= @order.total_price %></p>
+<%= form_with model: @order, local: true do |f| %>
+  <%= f.hidden_field :status, value: "pending" %>
+  <%= f.submit "Place Order" %>
+<% end %>

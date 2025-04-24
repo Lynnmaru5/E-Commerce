@@ -30,4 +30,4 @@ class OrdersController < ApplicationController
       product.price * quantity
     end
   end
-end.
+end
