@@ -19,6 +19,8 @@ Rails.application.routes.draw do
   # Routes for the shopping cart
   resources :cart, only: [:index] do
     post :add, on: :collection
+    patch :update, on: :collection # Added update action for cart
+    delete :remove, on: :collection # Added remove action for cart
   end
 
   # Routes for orders (checkout process)
