@@ -1,7 +1,9 @@
 Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
-  devise_for :users
+
+  # Use custom Devise controllers for users (if applicable)
+  devise_for :users, controllers: { registrations: 'users/registrations' }
 
   # Routes for static pages
   get "/contact", to: "pages#contact"
@@ -24,7 +26,7 @@ Rails.application.routes.draw do
   end
 
   # Routes for orders (checkout process)
-  resources :orders, only: [:new, :create]
+  resources :orders, only: [:new, :create, :index] # Added :index action for listing past orders
 
   # Admin namespace for managing products, categories, and orders
   namespace :admin do
