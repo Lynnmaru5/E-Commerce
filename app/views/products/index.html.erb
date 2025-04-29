@@ -23,6 +23,7 @@
     <li>
       <%= link_to product.name, product_path(product) %> - $<%= product.price %>
       <p>Categories: <%= product.categories.map(&:name).join(", ") %></p>
+      <%= button_to "Add to Cart", add_cart_index_path(product_id: product.id), method: :post %>
     </li>
   <% end %>
 </ul>

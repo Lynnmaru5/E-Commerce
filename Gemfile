@@ -43,6 +43,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # Add dotenv-rails for managing environment variables
+  gem "dotenv-rails"
 end
 
 group :development do
@@ -68,3 +71,4 @@ gem 'faker'
 
 gem 'kaminari'
 
+gem 'stripe'
