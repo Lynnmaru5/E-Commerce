@@ -1,4 +1,7 @@
 class ProductsController < ApplicationController
+  add_breadcrumb "Home", :root_path
+  add_breadcrumb "Products", :products_path, only: [:index, :show]
+
   def index
     @products = Product.all
 
@@ -8,7 +11,7 @@ class ProductsController < ApplicationController
     @products = @products.recently_updated if params[:filter] == "recently_updated"
 
     # Apply search by keyword
-    @products = @products.where("name LIKE ?", "%#{params[:keyword]}%") if params[:keyword].present?
+    @products = @products.where("products.name LIKE ?", "%#{params[:keyword]}%") if params[:keyword].present?
 
     # Apply search by category
     @products = @products.joins(:categories).where(categories: { id: params[:category_id] }) if params[:category_id].present?
@@ -19,5 +22,6 @@ class ProductsController < ApplicationController
 
   def show
     @product = Product.find(params[:id])
+    add_breadcrumb @product.name, product_path(@product)
   end
 end

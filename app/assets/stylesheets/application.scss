@@ -1,0 +1,61 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ *= require_tree .
+ *= require_self
+ */
+
+// Variables
+$primary-color: #3498db;
+$secondary-color: #2ecc71;
+$font-family: 'Arial, sans-serif';
+
+// Global Styles
+body {
+  font-family: $font-family;
+  background-color: #f9f9f9;
+  color: #333;
+}
+
+header {
+  background-color: $primary-color;
+  color: white;
+  padding: 10px 20px;
+
+  h1 {
+    margin: 0;
+  }
+
+  nav ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+
+    li {
+      a {
+        color: white;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+}
+
+.notice {
+  background-color: $secondary-color;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.alert {
+  background-color: #e74c3c;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+}

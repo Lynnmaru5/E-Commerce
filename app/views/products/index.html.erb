@@ -6,7 +6,7 @@
   <%= text_field_tag :keyword, params[:keyword] %>
   <%= label_tag :category_id, "Category" %>
   <%= select_tag :category_id, options_from_collection_for_select(Category.all, :id, :name, params[:category_id]), include_blank: true %>
-  <%= submit_tag "Search" %>
+  <%= submit_tag "Search", class: "btn btn-primary" %>
 <% end %>
 
 <!-- Filter Links -->
@@ -23,7 +23,11 @@
     <li>
       <%= link_to product.name, product_path(product) %> - $<%= product.price %>
       <p>Categories: <%= product.categories.map(&:name).join(", ") %></p>
-      <%= button_to "Add to Cart", add_cart_index_path(product_id: product.id), method: :post %>
+      <%= form_with url: add_cart_index_path, method: :post, local: true do %>
+        <%= hidden_field_tag :product_id, product.id %>
+        <%= number_field_tag :quantity, 1, min: 1, class: "form-control mb-2" %>
+        <%= submit_tag "Add to Cart", class: "btn btn-primary" %>
+      <% end %>
     </li>
   <% end %>
 </ul>

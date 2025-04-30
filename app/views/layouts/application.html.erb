@@ -9,29 +9,35 @@
 
     <%= yield :head %>
 
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <!-- Rails styles -->
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+
+    <!-- Rails JS using Importmap -->
+    <%= javascript_importmap_tags %>
   </head>
 
   <body>
     <header>
       <h1>Dojo Repairs</h1>
-      <nav>
-        <ul>
-          <li><%= link_to "Home", root_path %></li>
-          <li><%= link_to "Products", products_path %></li>
-          <li><%= link_to "Contact", contact_path %></li>
-          <li><%= link_to "About", about_path %></li>
-          <li><%= link_to "Cart", cart_index_path %></li>
-        </ul>
-      </nav>
+      <%= render 'layouts/navigation' %>
     </header>
 
+    <!-- Breadcrumbs -->
+    <nav class="breadcrumbs">
+      <%= render_breadcrumbs separator: " > " %>
+    </nav>
+
     <!-- Flash messages -->
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+    <div class="container mt-3">
+      <%= render 'layouts/flash' %>
+    </div>
 
     <!-- Main content -->
-    <%= yield %>
+    <div class="container">
+      <%= yield %>
+    </div>
   </body>
 </html>

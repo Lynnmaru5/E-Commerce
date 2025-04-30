@@ -2,7 +2,6 @@ Rails.application.routes.draw do
   devise_for :admin_users, ActiveAdmin::Devise.config
   ActiveAdmin.routes(self)
 
-  # Use custom Devise controllers for users (if applicable)
   devise_for :users, controllers: { registrations: 'users/registrations' }
 
   # Routes for static pages
@@ -16,17 +15,17 @@ Rails.application.routes.draw do
   resources :products, only: [:index, :show]
 
   # Routes for categories
-  resources :categories, only: [:index, :show] # Added :show action for categories
+  resources :categories, only: [:index, :show]
 
   # Routes for the shopping cart
   resources :cart, only: [:index] do
     post :add, on: :collection
-    patch :update, on: :collection # Added update action for cart
-    delete :remove, on: :collection # Added remove action for cart
+    patch :update, on: :collection
+    delete :remove, on: :collection
   end
 
   # Routes for orders (checkout process)
-  resources :orders, only: [:new, :create, :index] # Added :index action for listing past orders
+  resources :orders, only: [:new, :create, :index]
 
   # Admin namespace for managing products, categories, and orders
   namespace :admin do

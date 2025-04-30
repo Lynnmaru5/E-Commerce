@@ -72,3 +72,5 @@ gem 'faker'
 gem 'kaminari'
 
 gem 'stripe'
+
+gem 'breadcrumbs_on_rails'
