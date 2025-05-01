@@ -3,4 +3,11 @@
 <p>Price: $<%= @product.price %></p>
 <p>Stock: <%= @product.stock %></p>
 <p>Categories: <%= @product.categories.map(&:name).join(", ") %></p>
+
+<% if @product.image.attached? %>
+  <%= image_tag @product.image.variant(resize_to_limit: [300, 300]) %>
+<% else %>
+  <p>No image available</p>
+<% end %>
+
 <%= link_to "Back to Products", products_path %>
